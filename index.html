@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerPilot: apply for jobs with confidence</title>
+<meta name="description" content="Improve your CV, match it to job descriptions, prepare for interviews and track applications.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a0f2c;--panel:#131a42;--indigo:#5b4bff;--lilac:#b7a6ff;--white:#fff;--mute:#b9bfe0;--line:#2b3470}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden}
+body{min-width:320px;overflow-x:hidden;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--navy);color:var(--white);line-height:1.65}
+.wrap{width:min(1100px,calc(100% - 36px));margin-inline:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+header{position:sticky;top:0;z-index:9;background:#0a0f2ce8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;gap:9px;align-items:center;font-weight:800;font-size:1.15rem}
+#links{display:flex;gap:26px;align-items:center}
+#menu{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:8px;padding:7px 12px;font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--indigo);background:var(--indigo);color:#fff;border-radius:10px;padding:12px 22px;font:600 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #5b4bff66}
+.ghost{background:transparent;border-color:var(--line)}
+section{padding:76px 0}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.2;letter-spacing:-.025em;margin-bottom:28px}
+p,li,.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:center}
+.hero p{margin:20px 0 28px;font-size:1.1rem;max-width:34em}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.dash{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 70px #5b4bff33}
+.tag{display:inline-block;background:var(--lilac);color:var(--navy);border-radius:6px;padding:2px 9px;font-size:.78rem;font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:none;color:#fff;border-radius:99px;padding:8px 13px;min-height:40px;font:inherit;font-size:.85rem;cursor:pointer;touch-action:manipulation}
+.chip[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo)}
+.score{display:flex;align-items:center;gap:16px;margin:8px 0 16px;min-width:0}.score>div:last-child{min-width:0}
+.ring{width:106px;height:106px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lilac) calc(var(--v)*1%),var(--line) 0);transition:.3s}
+.ring b{width:84px;height:84px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:1.5rem}
+.dash h3{font-size:.9rem;margin:12px 0 8px}
+.miss{border-style:dashed;border-color:var(--lilac)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.benefit{border-top:2px solid var(--indigo);padding-top:18px}
+h3{margin-bottom:6px}
+.light{background:var(--white);color:var(--navy)}
+.light p,.light li{color:#465078}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s}
+ol li:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;margin-bottom:12px}
+ol h3{color:var(--navy)}
+.plan{border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.pro{border:2px solid var(--lilac);background:var(--panel)}
+.price{font-size:2rem;font-weight:800}
+.price small{font-size:.9rem;color:var(--mute)}
+.plan ul{padding-left:18px;flex:1}
+details{border-bottom:1px solid var(--line);padding:17px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px}
+.cta{background:linear-gradient(135deg,var(--indigo),#7d62d9);border-radius:24px;padding:48px 24px;text-align:center}
+.cta p{color:#fff;margin-bottom:22px}
+.cta .btn{background:#fff;color:var(--navy);border-color:#fff}
+footer{border-top:1px solid var(--line);padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#toast{position:fixed;left:18px;right:18px;bottom:18px;max-width:420px;margin:auto;background:#fff;color:var(--navy);padding:14px;border-radius:10px;font-weight:600;z-index:10}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:30px}
+.hero>div:first-child{max-width:720px}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+.wrap{width:calc(100% - 28px)}
+nav{height:62px}
+.logo{font-size:1.05rem}
+#menu{display:block;min-height:42px}
+#links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;gap:8px;padding:16px 14px 20px;border-bottom:1px solid var(--line)}
+#links.open{display:flex}
+#links a{padding:10px 12px}
+#links .btn{width:100%}
+section{padding:48px 0}
+.hero{gap:26px}
+h1{font-size:clamp(2.15rem,10vw,3.25rem)}
+h2{font-size:clamp(1.55rem,7vw,2rem);margin-bottom:22px}
+.hero p{font-size:1rem;margin:16px 0 22px}
+.row>.btn{flex:1 1 100%}
+.dash{padding:17px;border-radius:17px}
+.score{align-items:flex-start;gap:12px}
+.ring{width:88px;height:88px}
+.ring b{width:70px;height:70px;font-size:1.25rem}
+.cols{grid-template-columns:1fr;gap:24px}
+.plan{padding:22px}
+.cta{padding:36px 18px;border-radius:18px}
+footer .wrap{flex-direction:column;align-items:flex-start}
+footer .row{gap:16px}
+} 
+@media(max-width:380px){
+.wrap{width:calc(100% - 22px)}
+.dash{padding:14px}
+.tabs{gap:6px}
+.chip{font-size:.8rem;padding:7px 10px}
+.score{gap:9px}
+.ring{width:76px;height:76px}
+.ring b{width:62px;height:62px;font-size:1.1rem}
+}
+#menu{display:block}
+#links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--navy);flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}
+#links.open{display:flex}
+section{padding:54px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Career matching workspace */
+.matcher{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.matcher-intro{max-width:760px;margin:-12px 0 24px}
+.match-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.92rem}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#0d1437;color:#fff;font:inherit}
+.field textarea{min-height:105px;resize:vertical}
+.field small,.matcher-note{color:var(--mute);font-size:.84rem}
+.match-form .btn{justify-self:start}
+.results{margin-top:28px}
+.results[hidden]{display:none}
+.result-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.match-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.match-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:#0d1437;min-width:0}
+.match-card h3{margin:0 0 5px}
+.match-percent{font-size:1.5rem;font-weight:800;color:var(--lilac)}
+.match-meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
+.match-meter span{display:block;height:100%;background:var(--lilac);border-radius:99px}
+.match-card p{font-size:.9rem;margin-top:8px}
+.skill-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.skill-pill{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--mute)}
+.skill-pill.good{border-color:#4caa86;color:#a8f0d0}
+.match-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+@media(max-width:650px){.match-form,.match-list{grid-template-columns:1fr}.field.full{grid-column:auto}.match-form .btn{width:100%}.matcher{padding:17px}}
+
+
+/* Personalised opportunity and plan messaging */
+.hero{grid-template-columns:minmax(0,760px);justify-content:center}
+.plan-message{border:1px solid var(--line);border-left:4px solid var(--lilac);background:#0d1437;border-radius:13px;padding:16px 18px;margin-bottom:20px}
+.plan-message strong{display:block;color:#fff;margin-bottom:4px}
+.plan-message p{margin:0;font-size:.92rem}
+.upgrade-message{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:16px;background:#171d49}
+.upgrade-message strong{color:#fff}
+.upgrade-message p{font-size:.9rem;margin-top:5px}
+.plan-label{display:inline-block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--lilac);font-weight:800;margin-bottom:5px}
+.match-card .match-percent{font-size:1.35rem}
+@media(max-width:650px){.hero{grid-template-columns:minmax(0,1fr)}.plan-message,.upgrade-message{padding:14px}}
+
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#5b4bff"/><path d="M26 8 8 16l8 2 2 8z" fill="#fff"/></svg>CareerPilot</a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div id="links"><a href="#product">Product</a><a href="#features">Features</a><a href="#career-match">Career match</a><a href="#pricing">Pricing</a><a class="btn join" href="#join">Join Waitlist</a></div>
+</nav></header>
+
+<main id="top">
+<section class="wrap hero">
+<div>
+<h1>Your next job starts with a smarter application.</h1>
+<p>CareerPilot finds career opportunities that fit your skills, experience and goals, then helps you prepare stronger applications and track your progress.</p>
+<div class="row"><a class="btn join" href="#join">Join the Waitlist</a><a class="btn ghost" href="#career-match">Find my matches</a></div>
+</div>
+</section>
+
+
+<section class="wrap" id="career-match">
+  <h2>Find careers that fit your strengths</h2>
+  <p class="matcher-intro">Enter a few details about your background. CareerPilot will compare your skills, interests and experience with career paths and show your strongest matches.</p>
+  <div class="matcher">
+    <form id="careerForm" class="match-form">
+      <div class="field">
+        <label for="education">Highest education</label>
+        <select id="education" required>
+          <option value="">Select education</option>
+          <option value="secondary">Secondary school</option>
+          <option value="diploma">ND / NCE / Diploma</option>
+          <option value="undergraduate">Undergraduate</option>
+          <option value="bachelor">Bachelor's degree / HND</option>
+          <option value="postgraduate">Postgraduate</option>
+          <option value="other">Professional or other qualification</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="experience">Relevant experience</label>
+        <select id="experience" required>
+          <option value="">Select experience</option>
+          <option value="none">No experience yet</option>
+          <option value="internship">Internship / NYSC / volunteering</option>
+          <option value="junior">1–2 years</option>
+          <option value="mid">3–5 years</option>
+          <option value="senior">6+ years</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="skills">Your skills</label>
+        <textarea id="skills" placeholder="Example: Excel, communication, Python, customer service, writing, graphic design" required></textarea>
+        <small>Separate skills with commas. Include tools, technical skills and people skills.</small>
+      </div>
+      <div class="field">
+        <label for="interest">Career area you enjoy most</label>
+        <select id="interest" required>
+          <option value="">Choose an area</option>
+          <option value="technology">Technology and data</option>
+          <option value="business">Business and finance</option>
+          <option value="creative">Creative and media</option>
+          <option value="people">People and communication</option>
+          <option value="engineering">Engineering and operations</option>
+          <option value="health">Health and community</option>
+          <option value="any">I am open to anything</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="workstyle">Preferred work style</label>
+        <select id="workstyle">
+          <option value="any">No preference</option>
+          <option value="analytical">Analysis and problem-solving</option>
+          <option value="people">Working with people</option>
+          <option value="hands">Practical / hands-on work</option>
+          <option value="creative">Creating and designing</option>
+          <option value="organised">Planning and organising</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="jobDescription">Optional: paste a job description</label>
+        <textarea id="jobDescription" placeholder="Paste a job advert here to check how your current skills compare with its requirements."></textarea>
+        <small>This checks keyword overlap only; it does not verify the employer or whether the vacancy is still open.</small>
+      </div>
+      <button class="btn" type="submit">Find my career matches</button>
+    </form>
+    <div class="results" id="careerResults" aria-live="polite" hidden>
+      <div class="plan-message" id="planMessage" role="status" aria-live="polite"></div>
+      <div class="result-top">
+        <div><h3>Opportunities selected for you</h3><p class="matcher-note">Ranked by how closely they fit your profile.</p></div>
+        <button class="btn ghost" type="button" id="editProfile">Edit my answers</button>
+      </div>
+      <div class="match-list" id="matchList"></div>
+      <div class="upgrade-message" id="upgradeMessage"></div>
+      <div id="jobCheck" class="match-empty" style="margin-top:16px" hidden></div>
+      <p class="matcher-note" style="margin-top:14px">These are career-fit recommendations, not confirmed live vacancies. Your plan controls how many recommendations you can view. Live job listings will appear here once a verified jobs source is connected.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="features">
+<h2>Put your best application forward</h2>
+<div class="cols">
+<div class="benefit"><h3>Tailored CVs</h3><p>Shape your CV around each role, highlighting the experience and skills that matter for it.</p></div>
+<div class="benefit"><h3>Intelligent job matching</h3><p>Compare your qualifications with a job description and see what matches and what is missing.</p></div>
+<div class="benefit"><h3>Application tracking</h3><p>Keep every role, deadline and status in one place, and know what to follow up next.</p></div>
+</div>
+</section>
+
+<section class="light"><div class="wrap">
+<h2>How it works</h2>
+<ol class="cols">
+<li><h3>Add your CV</h3><p>Start with your current CV, or enter your education, skills and experience.</p></li>
+<li><h3>Paste a job description</h3><p>Review your match, close honest gaps and tailor your CV.</p></li>
+<li><h3>Prepare and track</h3><p>Practise likely interview questions and follow your application’s progress.</p></li>
+</ol>
+</div></section>
+
+<section class="wrap" id="pricing">
+<h2>Choose your plan</h2>
+<p style="margin:-16px 0 26px">Planned features, which may change before launch.</p>
+<div class="cols">
+<div class="plan"><h3>Free starter</h3><div class="price">₦0</div><ul><li>Basic CV feedback</li><li>Limited job matches</li><li>Simple application tracker</li></ul><a class="btn ghost join" href="#join">Join for free</a></div>
+<div class="plan pro"><h3>Pro</h3><div class="price">₦3,000 <small>per month</small></div><ul><li>Tailored CV suggestions</li><li>More job matches</li><li>Interview preparation</li><li>Full application tracker</li></ul><a class="btn join" href="#join">Join the Pro waitlist</a></div>
+<div class="plan"><h3>Premium</h3><div class="price">Coming soon</div><ul><li>Everything in Pro</li><li>Deeper interview practice</li><li>Priority support</li></ul><a class="btn ghost join" href="#join">Get Premium updates</a></div>
+</div>
+</section>
+
+<section class="wrap">
+<h2>Frequently asked questions</h2>
+<details><summary>Is CareerPilot available now?</summary><p>Not yet. Join the waitlist to hear when access opens.</p></details>
+<details><summary>Will CareerPilot guarantee me a job?</summary><p>No. It helps you prepare stronger applications, but employers make hiring decisions.</p></details>
+<details><summary>Is there a free plan?</summary><p>Yes, a free starter plan is planned. Pro is ₦3,000 per month.</p></details>
+<details><summary>Can fresh graduates use it?</summary><p>Yes. It is designed for graduates as well as experienced professionals.</p></details>
+<details><summary>Is the dashboard real data?</summary><p>No. Every score and skill shown is sample data.</p></details>
+</section>
+
+<section class="wrap" id="join"><div class="cta">
+<h2>Apply with more confidence</h2>
+<p>Be among the people we tell when CareerPilot opens.</p>
+<button class="btn" id="signup">Join the Waitlist</button>
+</div></section>
+</main>
+
+<footer><div class="wrap"><strong>CareerPilot</strong><div class="row"><a href="#product">Product</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#top">Back to top</a></div><span class="mute">© 2026 CareerPilot</span></div></footer>
+<div id="toast" role="status" hidden></div>
+
+<script>
+// Connect your waitlist form here. The button navigates directly in this tab.
+const WAITLIST_URL = "https://tally.so/r/4aj5Q5";
+const $ = id => document.getElementById(id);
+
+
+// Career profiles are illustrative pathways, not scraped or live vacancies.
+// Connect this value to the authenticated subscription returned by your server.
+// Do not trust a browser-selected plan to grant paid access.
+const USER_PLAN = "free"; // "free", "pro", or "premium"
+const PLAN_LIMITS = { free: 3, pro: 7, premium: 12 };
+const PLAN_COPY = {
+  free: {
+    title: "Your Free plan",
+    message: "Here are your top 3 career opportunities based on your profile. Upgrade to Pro to unlock up to 7 matches and explore more roles that fit your skills.",
+    upgrade: "Want more options? Pro members can explore up to 7 tailored matches, while Premium members can explore up to 12."
+  },
+  pro: {
+    title: "Your Pro plan",
+    message: "Your Pro membership unlocks up to 7 tailored career opportunities, selected using your skills, experience and interests.",
+    upgrade: "Need an even wider range? Premium members can explore up to 12 tailored matches."
+  },
+  premium: {
+    title: "Your Premium plan",
+    message: "You have Premium access. Explore up to 12 tailored career opportunities selected for your profile.",
+    upgrade: "You’re seeing the widest set of matches currently available in CareerPilot."
+  }
+};
+const careerPaths = [
+ {title:"Data Analyst",area:"technology",style:"analytical",education:["diploma","undergraduate","bachelor","postgraduate","other"],skills:["excel","sql","power bi","tableau","python","statistics","data analysis","reporting","critical thinking"],learn:["SQL","Excel","Power BI or Tableau","Basic statistics"],summary:"Turn data into reports and insights that help organisations make decisions."},
+ {title:"Software Developer",area:"technology",style:"analytical",education:["diploma","undergraduate","bachelor","postgraduate","other"],skills:["javascript","python","java","html","css","programming","git","problem solving","software development"],learn:["A programming language","Git","Build portfolio projects","Testing and debugging"],summary:"Build and maintain websites, applications and software tools."},
+ {title:"IT Support Specialist",area:"technology",style:"people",education:["secondary","diploma","undergraduate","bachelor","other"],skills:["troubleshooting","computer","networking","technical support","customer service","windows","hardware","communication"],learn:["Computer networking","Operating systems","IT support fundamentals","Troubleshooting practice"],summary:"Help users solve computer, software, device and network problems."},
+ {title:"Digital Marketer",area:"business",style:"creative",education:["secondary","diploma","undergraduate","bachelor","postgraduate","other"],skills:["social media","seo","content marketing","google analytics","advertising","copywriting","communication","marketing"],learn:["SEO","Analytics","Campaign planning","Content strategy"],summary:"Help businesses reach customers through online campaigns and content."},
+ {title:"Accountant",area:"business",style:"analytical",education:["diploma","undergraduate","bachelor","postgraduate","other"],skills:["accounting","bookkeeping","excel","tax","financial reporting","attention to detail","auditing","spreadsheets"],learn:["Accounting principles","Advanced Excel","Bookkeeping software","Tax basics"],summary:"Maintain financial records, prepare reports and support financial compliance."},
+ {title:"Business / Operations Assistant",area:"business",style:"organised",education:["secondary","diploma","undergraduate","bachelor","other"],skills:["organisation","excel","administration","planning","documentation","communication","record keeping","customer service"],learn:["Spreadsheet skills","Business communication","Project coordination","Record management"],summary:"Keep daily business activities, records and processes organised."},
+ {title:"Graphic Designer",area:"creative",style:"creative",education:["secondary","diploma","undergraduate","bachelor","other"],skills:["graphic design","photoshop","illustrator","canva","branding","typography","creativity","visual design"],learn:["Design fundamentals","Figma or Adobe tools","Portfolio development","Brand systems"],summary:"Create visual materials for brands, products, campaigns and publications."},
+ {title:"Content Writer",area:"creative",style:"creative",education:["secondary","diploma","undergraduate","bachelor","postgraduate","other"],skills:["writing","editing","research","copywriting","storytelling","seo","communication","content creation"],learn:["Writing portfolio","SEO writing","Editing","Research techniques"],summary:"Research and write useful content for websites, businesses and publications."},
+ {title:"Customer Success / Support Associate",area:"people",style:"people",education:["secondary","diploma","undergraduate","bachelor","other"],skills:["communication","customer service","problem solving","empathy","crm","conflict resolution","listening","sales"],learn:["Customer relationship tools","Product knowledge","Conflict resolution","Professional communication"],summary:"Support customers, resolve issues and help them get value from a service."},
+ {title:"Human Resources Assistant",area:"people",style:"organised",education:["diploma","undergraduate","bachelor","postgraduate","other"],skills:["communication","organisation","recruitment","administration","confidentiality","documentation","interviewing","people management"],learn:["HR fundamentals","Recruitment process","HR record keeping","Employment basics"],summary:"Support recruitment, onboarding, staff records and employee processes."},
+ {title:"Electrical / Field Technician",area:"engineering",style:"hands",education:["diploma","undergraduate","bachelor","other"],skills:["electrical","maintenance","safety","troubleshooting","installation","fault finding","technical drawing","equipment"],learn:["Electrical safety","Technical drawing","Equipment maintenance","Relevant trade certification"],summary:"Install, inspect and maintain equipment and electrical systems."},
+ {title:"Project Coordinator",area:"business",style:"organised",education:["diploma","undergraduate","bachelor","postgraduate","other"],skills:["planning","organisation","communication","excel","project management","reporting","coordination","time management"],learn:["Project planning","Scheduling tools","Risk tracking","Progress reporting"],summary:"Coordinate tasks, timelines, people and updates so projects stay on track."},
+ {title:"Community Health Programme Assistant",area:"health",style:"people",education:["diploma","undergraduate","bachelor","postgraduate","other"],skills:["communication","community outreach","record keeping","health education","data collection","empathy","reporting"],learn:["Community engagement","Health programme basics","Data collection","Relevant local training"],summary:"Support community programmes, outreach, education and basic programme reporting."}
+];
+const normalize = value => value.toLowerCase().replace(/[^a-z0-9+#. ]/g," ").replace(/\s+/g," ").trim();
+function scoreCareer(career, profile){
+  const matched = career.skills.filter(skill => profile.skills.some(userSkill =>
+    userSkill === skill || userSkill.includes(skill) || skill.includes(userSkill) && userSkill.length > 3
+  ));
+  const skillScore = matched.length / Math.max(career.skills.length * .55, 1);
+  const interestScore = profile.interest === "any" || profile.interest === career.area ? 1 : 0;
+  const styleScore = profile.workstyle === "any" || profile.workstyle === career.style ? 1 : 0;
+  const educationScore = career.education.includes(profile.education) ? 1 : .55;
+  const experienceScore = profile.experience === "none" || profile.experience === "internship" ? .75 : 1;
+  const score = Math.min(98, Math.round((Math.min(skillScore,1)*65) + interestScore*15 + styleScore*8 + educationScore*7 + experienceScore*5));
+  return {career,score,matched,missing:career.skills.filter(s=>!matched.includes(s)).slice(0,4)};
+}
+$("careerForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const profile = {
+    education:$("education").value,
+    experience:$("experience").value,
+    interest:$("interest").value,
+    workstyle:$("workstyle").value,
+    skills:$("skills").value.split(/[,;\n]/).map(normalize).filter(Boolean)
+  };
+  if(!profile.skills.length){ $("skills").focus(); return; }
+  const plan = PLAN_COPY[USER_PLAN] ? USER_PLAN : "free";
+  const limit = PLAN_LIMITS[plan];
+  const allMatches = careerPaths.map(c => scoreCareer(c,profile)).sort((a,b)=>b.score-a.score);
+  const matches = allMatches.slice(0,limit);
+  $("planMessage").replaceChildren();
+  const planTag = document.createElement("span"); planTag.className = "plan-label"; planTag.textContent = "Opportunities picked for you";
+  const planTitle = document.createElement("strong"); planTitle.textContent = PLAN_COPY[plan].title;
+  const planText = document.createElement("p"); planText.textContent = PLAN_COPY[plan].message;
+  $("planMessage").append(planTag,planTitle,planText);
+  $("upgradeMessage").textContent = PLAN_COPY[plan].upgrade;
+  $("matchList").replaceChildren(...matches.map((m,index) => {
+    const card=document.createElement("article"); card.className="match-card";
+    const heading=document.createElement("h3"); heading.textContent=(index===0?"Best match · ":"")+m.career.title;
+    const percent=document.createElement("div"); percent.className="match-percent"; percent.textContent=m.score+"% match";
+    const meter=document.createElement("div"); meter.className="match-meter";
+    const fill=document.createElement("span"); fill.style.width=m.score+"%"; meter.append(fill);
+    const summary=document.createElement("p"); summary.textContent=m.career.summary;
+    const strengths=document.createElement("p"); strengths.textContent=m.matched.length ? "Skills you listed that fit: "+m.matched.join(", ") : "No direct skill keywords matched yet. Your interest and education also contribute to this result.";
+    const learn=document.createElement("p"); learn.textContent="Skills to build: "+(m.missing.length?m.missing.join(", "):"Explore advanced tools and build a portfolio.");
+    card.append(heading,percent,meter,summary,strengths,learn); return card;
+  }));
+  const pasted=normalize($("jobDescription").value);
+  const check=$("jobCheck");
+  if(pasted){
+    const terms=[...new Set(profile.skills)].filter(s=>s.length>2 && pasted.includes(s));
+    const percent=Math.round(terms.length/Math.max(profile.skills.length,1)*100);
+    check.hidden=false;
+    check.textContent="Pasted job description: "+percent+"% keyword overlap with the skills you entered. Matched keywords: "+(terms.length?terms.join(", "):"No exact keyword overlap found")+". Read the full advert carefully; similar wording and transferable skills may not be detected.";
+  } else {check.hidden=true;check.textContent="";}
+  $("careerResults").hidden=false;
+  $("careerResults").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+});
+$("editProfile").onclick=()=>{$("careerResults").hidden=true;$("education").focus();};
+
+const menu = $("menu"), links = $("links");
+function setMenu(open){ links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); }
+menu.onclick = () => setMenu(!links.classList.contains("open"));
+links.onclick = e => { if(e.target.tagName === "A") setMenu(false); };
+
+$("signup").onclick = () => {
+  if(WAITLIST_URL){ window.location.assign(WAITLIST_URL); return; }
+  const t = $("toast");
+  t.textContent = "The waitlist form isn’t connected yet. Please check back soon.";
+  t.hidden = false;
+  setTimeout(() => t.hidden = true, 4000);
+};
+</script>
+</body>
+</html>
